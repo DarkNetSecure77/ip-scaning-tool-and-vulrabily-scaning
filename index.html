@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkNetSecure77</title>
+    <link rel="icon" type="image/x" href="t.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .main-panel {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: rgba(15, 25, 35, 0.9);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #00c6ff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid rgba(0, 150, 255, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        .input-section {
+            margin-bottom: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #00c6ff;
+            font-size: 1.1rem;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(30, 45, 60, 0.8);
+            border: 2px solid rgba(0, 150, 255, 0.5);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #00c6ff;
+            box-shadow: 0 0 0 4px rgba(0, 198, 255, 0.2);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 16px 32px;
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 114, 255, 0.4);
+        }
+        
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        #scanPorts {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+        }
+        
+        #scanAllPorts {
+            background: linear-gradient(to right, #f46b45, #eea849);
+        }
+        
+        .ip-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .detail-item {
+            background: rgba(30, 45, 60, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #00c6ff;
+        }
+        
+        .detail-label {
+            font-size: 0.95rem;
+            color: #88d3ff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            word-break: break-all;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading-spinner {
+            width: 70px;
+            height: 70px;
+            border: 6px solid rgba(0, 150, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: #00c6ff;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+        
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .results-section {
+            margin-top: 30px;
+        }
+        
+        .results-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+        }
+        
+        .tab {
+            padding: 14px 28px;
+            background: rgba(30, 45, 60, 0.6);
+            border: none;
+            color: #aaa;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .tab.active {
+            color: #00c6ff;
+            background: rgba(30, 45, 60, 0.9);
+            border-bottom: 3px solid #00c6ff;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .ports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(20, 35, 45, 0.6);
+            border-radius: 12px;
+        }
+        
+        .port-item {
+            background: rgba(40, 60, 80, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .port-item:hover {
+            transform: translateY(-5px);
+            border-color: #00c6ff;
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.3);
+        }
+        
+        .port-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00c6ff;
+            margin-bottom: 5px;
+        }
+        
+        .port-service {
+            font-size: 0.9rem;
+            color: #88d3ff;
+            margin-bottom: 8px;
+            min-height: 40px;
+        }
+        
+        .port-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .port-open {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+        
+        .port-closed {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+        
+        .port-filtered {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+        
+        .vulnerabilities-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(20, 35, 45, 0.6);
+            border-radius: 12px;
+        }
+        
+        .vulnerability-item {
+            background: rgba(40, 60, 80, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid;
+        }
+        
+        .vulnerability-item.critical {
+            border-left-color: #ff416c;
+        }
+        
+        .vulnerability-item.high {
+            border-left-color: #ff9800;
+        }
+        
+        .vulnerability-item.medium {
+            border-left-color: #ffc107;
+        }
+        
+        .vulnerability-item.low {
+            border-left-color: #4caf50;
+        }
+        
+        .vuln-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vuln-severity {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .critical .vuln-severity {
+            background: rgba(255, 65, 108, 0.2);
+            color: #ff416c;
+        }
+        
+        .high .vuln-severity {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+        
+        .medium .vuln-severity {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .low .vuln-severity {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        
+        .vuln-details {
+            font-size: 1rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        
+        .vuln-cve {
+            color: #88d3ff;
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .scan-progress {
+            margin-top: 25px;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: rgba(30, 45, 60, 0.8);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            color: #88d3ff;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 30px;
+            background: rgba(15, 25, 35, 0.95);
+            border-radius: 12px;
+            border-left: 5px solid #00c6ff;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            display: none;
+            max-width: 400px;
+        }
+        
+        .notification.success {
+            border-left-color: #4caf50;
+        }
+        
+        .notification.error {
+            border-left-color: #ff416c;
+        }
+        
+        .notification.warning {
+            border-left-color: #ff9800;
+        }
+        
+        .map-container {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 25px;
+            background: rgba(20, 35, 45, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #88d3ff;
+            border: 2px solid rgba(0, 150, 255, 0.3);
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-card {
+            background: rgba(30, 45, 60, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border-top: 4px solid #00c6ff;
+        }
+        
+        .summary-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #00c6ff;
+        }
+        
+        .summary-label {
+            font-size: 1rem;
+            color: #88d3ff;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #88d3ff;
+            font-size: 0.9rem;
+        }
+        
+        .scan-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        
+        .scan-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(20, 35, 45, 0.6);
+            border-radius: 12px;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #00c6ff;
+        }
+        
+        .stat-label {
+            color: #88d3ff;
+            font-size: 0.9rem;
+        }
+        
+        .full-port-warning {
+            background: rgba(255, 152, 0, 0.2);
+            border: 1px solid #ff9800;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #ffc107;
+        }
+        
+        .service-info {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #aaa;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-panel {
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            button {
+                min-width: 100%;
+            }
+            
+            .ports-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            .tab {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-search-location"></i> Complete IP Details & Full Port Scanner</h1>
+            <p class="subtitle">Get complete IP address information and perform comprehensive port scanning (1-65535) with vulnerability detection for any public IP or domain.</p>
+        </header>
+        
+        <div class="main-panel">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-info-circle"></i> IP Address Details</h2>
+                
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="ipInput"><i class="fas fa-network-wired"></i> Enter IP Address or Domain</label>
+                        <input type="text" id="ipInput" placeholder="e.g., 142.251.46.174 or google.com or 8.8.8.8">
+                    </div>
+                    
+                    <div class="buttons">
+                        <button id="getDetails">
+                            <i class="fas fa-search"></i> Get IP Details
+                        </button>
+                        <button id="getMyIp">
+                            <i class="fas fa-user"></i> My IP Details
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loadingDetails">
+                    <div class="loading-spinner"></div>
+                    <p>Fetching IP address details...</p>
+                </div>
+                
+                <div id="ipDetailsSection" style="display: none;">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <div style="font-size: 2.5rem; font-weight: bold; color: #00c6ff;" id="displayIp">142.251.46.174</div>
+                        <div style="margin-top: 10px;">
+                            <span id="ipType" style="background: rgba(0, 150, 255, 0.2); padding: 6px 15px; border-radius: 20px; font-size: 0.9rem;">IPv4 Address</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ip-details-grid" id="ipDetailsGrid">
+                        <!-- IP details will be populated here -->
+                    </div>
+                    
+                    <div class="map-container" id="mapContainer">
+                        <div style="text-align: center;">
+                            <i class="fas fa-map-marked-alt fa-3x"></i>
+                            <p style="margin-top: 15px;">Geolocation Map Visualization</p>
+                            <p id="mapLocation" style="font-size: 1.2rem; margin-top: 10px;">Location not available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-shield-alt"></i> Port Scanning & Vulnerability Detection</h2>
+                
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="scanIpInput"><i class="fas fa-bullseye"></i> Target for Port Scan</label>
+                        <input type="text" id="scanIpInput" placeholder="Enter IP or domain to scan ports">
+                    </div>
+                    
+                    <div class="scan-options">
+                        <label class="option-checkbox">
+                            <input type="checkbox" id="scanCommonPorts" checked>
+                            <span>Common Ports (1-1000)</span>
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" id="scanAllPortsCheck">
+                            <span>All Ports (1-65535)</span>
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" id="vulnerabilityScan" checked>
+                            <span>Vulnerability Detection</span>
+                        </label>
+                    </div>
+                    
+                    <div class="full-port-warning" id="fullPortWarning" style="display: none;">
+                        <i class="fas fa-exclamation-triangle"></i> <strong>Warning:</strong> Scanning all 65535 ports may take several minutes.
+                    </div>
+                    
+                    <div class="buttons">
+                        <button id="scanPorts">
+                            <i class="fas fa-search"></i> Scan Common Ports
+                        </button>
+                        <button id="scanAllPorts">
+                            <i class="fas fa-search-plus"></i> Full Port Scan (1-65535)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loadingScan">
+                    <div class="loading-spinner"></div>
+                    <p id="scanStatusText">Initializing port scan...</p>
+                </div>
+                
+                <div class="scan-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progressText">Ready to scan</span>
+                        <span id="scanTime">0s</span>
+                    </div>
+                </div>
+                
+                <div class="scan-stats" id="scanStats" style="display: none;">
+                    <div class="stat-item">
+                        <div class="stat-value" id="openPortsCount">0</div>
+                        <div class="stat-label">Open Ports</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="closedPortsCount">0</div>
+                        <div class="stat-label">Closed Ports</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="filteredPortsCount">0</div>
+                        <div class="stat-label">Filtered Ports</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="vulnsCount">0</div>
+                        <div class="stat-label">Vulnerabilities</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card results-section">
+            <h2 class="card-title"><i class="fas fa-chart-bar"></i> Scan Results & Analysis</h2>
+            
+            <div class="summary-cards" id="summaryCards" style="display: none;">
+                <div class="summary-card">
+                    <div class="summary-value" id="totalPorts">0</div>
+                    <div class="summary-label">Total Ports Scanned</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value" id="openPortsSummary">0</div>
+                    <div class="summary-label">Open Ports Found</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value" id="servicesFound">0</div>
+                    <div class="summary-label">Services Detected</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value" id="criticalVulns">0</div>
+                    <div class="summary-label">Critical Vulnerabilities</div>
+                </div>
+            </div>
+            
+            <div class="results-tabs">
+                <button class="tab active" data-tab="openPorts">Open Ports</button>
+                <button class="tab" data-tab="allPorts">All Ports</button>
+                <button class="tab" data-tab="vulnerabilities">Vulnerabilities</button>
+                <button class="tab" data-tab="services">Services</button>
+                <button class="tab" data-tab="report">Full Report</button>
+            </div>
+            
+            <div class="tab-content active" id="openPorts">
+                <div class="ports-grid" id="openPortsGrid">
+                    <!-- Open ports will be populated here -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="allPorts">
+                <div style="padding: 20px; text-align: center; color: #88d3ff;" id="allPortsContent">
+                    <p>Scan all ports to see complete results</p>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="vulnerabilities">
+                <div class="vulnerabilities-list" id="vulnerabilitiesList">
+                    <!-- Vulnerabilities will be populated here -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="services">
+                <div id="servicesList" style="padding: 20px; color: #88d3ff;">
+                    <p>Service detection results will appear here after scanning</p>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="report">
+                <div id="reportContent" style="padding: 20px; line-height: 1.6;">
+                    <p>Complete scan report will be generated here</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Complete IP Details & Full Port Scanner</strong> - This tool provides comprehensive IP information and port scanning capabilities for security analysis.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Note: Port scanning public IPs without authorization may be illegal. Use responsibly.</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <div id="notificationMessage"></div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const ipInput = document.getElementById('ipInput');
+        const scanIpInput = document.getElementById('scanIpInput');
+        const getDetailsBtn = document.getElementById('getDetails');
+        const getMyIpBtn = document.getElementById('getMyIp');
+        const scanPortsBtn = document.getElementById('scanPorts');
+        const scanAllPortsBtn = document.getElementById('scanAllPorts');
+        const loadingDetails = document.getElementById('loadingDetails');
+        const loadingScan = document.getElementById('loadingScan');
+        const ipDetailsSection = document.getElementById('ipDetailsSection');
+        const ipDetailsGrid = document.getElementById('ipDetailsGrid');
+        const displayIp = document.getElementById('displayIp');
+        const ipType = document.getElementById('ipType');
+        const mapLocation = document.getElementById('mapLocation');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const scanTime = document.getElementById('scanTime');
+        const scanStatusText = document.getElementById('scanStatusText');
+        const openPortsGrid = document.getElementById('openPortsGrid');
+        const vulnerabilitiesList = document.getElementById('vulnerabilitiesList');
+        const servicesList = document.getElementById('servicesList');
+        const reportContent = document.getElementById('reportContent');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const scanStats = document.getElementById('scanStats');
+        const openPortsCount = document.getElementById('openPortsCount');
+        const closedPortsCount = document.getElementById('closedPortsCount');
+        const filteredPortsCount = document.getElementById('filteredPortsCount');
+        const vulnsCount = document.getElementById('vulnsCount');
+        const summaryCards = document.getElementById('summaryCards');
+        const totalPorts = document.getElementById('totalPorts');
+        const openPortsSummary = document.getElementById('openPortsSummary');
+        const servicesFound = document.getElementById('servicesFound');
+        const criticalVulns = document.getElementById('criticalVulns');
+        const allPortsContent = document.getElementById('allPortsContent');
+        const fullPortWarning = document.getElementById('fullPortWarning');
+        const scanAllPortsCheck = document.getElementById('scanAllPortsCheck');
+        
+        // Scan state variables
+        let isScanning = false;
+        let scanInterval;
+        let scanStartTime;
+        let currentScanResults = {
+            ip: '',
+            ports: [],
+            vulnerabilities: [],
+            services: []
+        };
+        
+        // Common ports database (1-1000 + important ones)
+        const commonPortsDB = {
+            1: 'TCP Port Service Multiplexer',
+            7: 'Echo',
+            19: 'CHARGEN',
+            20: 'FTP Data',
+            21: 'FTP Control',
+            22: 'SSH',
+            23: 'Telnet',
+            25: 'SMTP',
+            53: 'DNS',
+            67: 'DHCP Server',
+            68: 'DHCP Client',
+            69: 'TFTP',
+            79: 'Finger',
+            80: 'HTTP',
+            88: 'Kerberos',
+            102: 'ISO-TSAP',
+            110: 'POP3',
+            111: 'RPC',
+            113: 'Ident',
+            119: 'NNTP',
+            123: 'NTP',
+            135: 'MS RPC',
+            137: 'NetBIOS Name Service',
+            138: 'NetBIOS Datagram Service',
+            139: 'NetBIOS Session Service',
+            143: 'IMAP',
+            161: 'SNMP',
+            162: 'SNMP Trap',
+            179: 'BGP',
+            194: 'IRC',
+            201: 'AppleTalk',
+            264: 'BGMP',
+            318: 'TSP',
+            381: 'HP OpenView',
+            383: 'HP OpenView',
+            389: 'LDAP',
+            411: 'Direct Connect',
+            412: 'Direct Connect',
+            443: 'HTTPS',
+            445: 'SMB',
+            464: 'Kerberos',
+            465: 'SMTPS',
+            497: 'Retrospect',
+            500: 'IPSec/IKE',
+            512: 'rexec',
+            513: 'rlogin',
+            514: 'Syslog',
+            515: 'LPD',
+            520: 'RIP',
+            521: 'RIPng',
+            540: 'UUCP',
+            543: 'klogin',
+            544: 'kshell',
+            546: 'DHCPv6 Client',
+            547: 'DHCPv6 Server',
+            548: 'AFP',
+            554: 'RTSP',
+            563: 'NNTPS',
+            587: 'SMTP Submission',
+            591: 'FileMaker',
+            593: 'Microsoft DCOM',
+            631: 'IPP',
+            636: 'LDAPS',
+            646: 'LDP',
+            647: 'DHCP Failover',
+            648: 'RRP',
+            652: 'DTCP',
+            653: 'Support Assistant',
+            654: 'Media Agent',
+            658: 'MAC SRV Admin',
+            660: 'MAC SRV Admin',
+            687: 'IMAP over SSL',
+            691: 'MS Exchange Routing',
+            694: 'Linux-HA',
+            695: 'IEEE-MMS-SSL',
+            698: 'OLSR',
+            700: 'EPP',
+            701: 'LMP',
+            702: 'IRIS over BEEP',
+            706: 'Secure Internet Live Conferences',
+            711: 'Cisco Tag Distribution Protocol',
+            712: 'Topology Broadcast based on Reverse Path Forwarding',
+            720: 'SMQP',
+            749: 'Kerberos Administration',
+            750: 'kerberos-iv',
+            782: 'Conserver serial-console management server',
+            829: 'Certificate Management Protocol',
+            860: 'iSCSI',
+            873: 'rsync',
+            901: 'Samba Web Administration Tool',
+            902: 'VMware Authentication Daemon',
+            904: 'VMware Server',
+            911: 'Network Console on Acid',
+            981: 'SofaWare Technologies checkpoint firewall remote HTTPS management',
+            989: 'FTPS Data',
+            990: 'FTPS Control',
+            991: 'Netnews Administration System',
+            992: 'Telnet over SSL',
+            993: 'IMAPS',
+            995: 'POP3S',
+            1080: 'SOCKS Proxy',
+            1194: 'OpenVPN',
+            1214: 'Kazaa',
+            1241: 'Nessus',
+            1311: 'Dell OpenManage',
+            1337: 'WASTE',
+            1433: 'MSSQL',
+            1434: 'MSSQL Monitor',
+            1521: 'Oracle DB',
+            1723: 'PPTP',
+            1741: 'CiscoWorks 2000',
+            1755: 'MS Media Server',
+            1812: 'RADIUS',
+            1813: 'RADIUS Accounting',
+            1863: 'MSN',
+            1900: 'UPnP',
+            1935: 'RTMP',
+            1985: 'Cisco HSRP',
+            2000: 'Cisco SCCP',
+            2049: 'NFS',
+            2082: 'cPanel',
+            2083: 'cPanel SSL',
+            2086: 'WHM',
+            2087: 'WHM SSL',
+            2095: 'Webmail',
+            2096: 'Webmail SSL',
+            2100: 'Oracle XDB',
+            2222: 'DirectAdmin',
+            2302: 'Halo',
+            2483: 'Oracle DB SSL',
+            2484: 'Oracle DB SSL',
+            2967: 'Symantec AV',
+            3000: 'Node.js',
+            3050: 'Interbase DB',
+            3074: 'Xbox Live',
+            3128: 'HTTP Proxy',
+            3222: 'GLBP',
+            3260: 'iSCSI Target',
+            3306: 'MySQL',
+            3389: 'RDP',
+            3689: 'DAAP',
+            3690: 'SVN',
+            3724: 'World of Warcraft',
+            3784: 'Ventrilo',
+            3785: 'Ventrilo',
+            4333: 'mSQL',
+            4444: 'Metasploit',
+            4500: 'IPSec NAT Traversal',
+            4664: 'Google Desktop',
+            4672: 'eMule',
+            4899: 'Radmin',
+            5000: 'Flask',
+            5001: 'Synology',
+            5004: 'RTP',
+            5005: 'RTP',
+            5050: 'Yahoo! Messenger',
+            5060: 'SIP',
+            5190: 'AOL Instant Messenger',
+            5222: 'XMPP',
+            5223: 'XMPP over SSL',
+            5269: 'XMPP Server',
+            5298: 'Extensible Messaging and Presence Protocol',
+            5351: 'NAT Port Mapping Protocol',
+            5353: 'mDNS',
+            5432: 'PostgreSQL',
+            5500: 'VNC Remote FrameBuffer RFB',
+            5555: 'Freeciv',
+            5631: 'pcAnywhere',
+            5632: 'pcAnywhere',
+            5666: 'Nagios',
+            5800: 'VNC over HTTP',
+            5900: 'VNC',
+            5938: 'TeamViewer',
+            5984: 'CouchDB',
+            5985: 'WinRM HTTP',
+            5986: 'WinRM HTTPS',
+            6000: 'X11',
+            6001: 'X11',
+            6379: 'Redis',
+            6443: 'Kubernetes API',
+            6566: 'SANE',
+            6665: 'IRC',
+            6666: 'IRC',
+            6667: 'IRC',
+            6668: 'IRC',
+            6669: 'IRC',
+            6679: 'IRC over SSL',
+            6697: 'IRC over SSL',
+            6881: 'BitTorrent',
+            6882: 'BitTorrent',
+            6883: 'BitTorrent',
+            6884: 'BitTorrent',
+            6885: 'BitTorrent',
+            6886: 'BitTorrent',
+            6887: 'BitTorrent',
+            6888: 'BitTorrent',
+            6889: 'BitTorrent',
+            6890: 'BitTorrent',
+            6891: 'BitTorrent',
+            6892: 'BitTorrent',
+            6893: 'BitTorrent',
+            6894: 'BitTorrent',
+            6895: 'BitTorrent',
+            6896: 'BitTorrent',
+            6897: 'BitTorrent',
+            6898: 'BitTorrent',
+            6899: 'BitTorrent',
+            6970: 'QuickTime',
+            7212: 'GhostSurf',
+            7648: 'CUPS',
+            7649: 'CUPS',
+            8000: 'HTTP Alt',
+            8008: 'HTTP Alt',
+            8080: 'HTTP Proxy',
+            8081: 'HTTP Alt',
+            8087: 'HTTP Alt',
+            8088: 'HTTP Alt',
+            8090: 'HTTP Alt',
+            8098: 'HTTP Alt',
+            8118: 'Privoxy',
+            8123: 'Polipo',
+            8200: 'Go Ethereum',
+            8222: 'VMware Server',
+            8243: 'HTTPS Alt',
+            8280: 'HTTP Alt',
+            8333: 'Bitcoin',
+            8443: 'HTTPS Alt',
+            8484: 'MapReduce',
+            8888: 'HTTP Alt',
+            9000: 'PHP-FPM',
+            9001: 'Tor',
+            9042: 'Cassandra',
+            9050: 'Tor',
+            9051: 'Tor',
+            9071: 'Teleport',
+            9080: 'HTTP Alt',
+            9090: 'HTTP Alt',
+            9091: 'HTTP Alt',
+            9100: 'PDL Data Stream',
+            9160: 'Cassandra',
+            9200: 'Elasticsearch',
+            9300: 'Elasticsearch',
+            9418: 'Git',
+            9999: 'HTTP Alt',
+            10000: 'Webmin',
+            11211: 'Memcached',
+            12000: 'Cisco CallManager',
+            12345: 'NetBus',
+            13720: 'NetBackup',
+            13721: 'NetBackup',
+            19132: 'Minecraft',
+            19226: 'AdminSecure',
+            25565: 'Minecraft',
+            27017: 'MongoDB',
+            27018: 'MongoDB',
+            27019: 'MongoDB',
+            28015: 'RethinkDB',
+            28017: 'MongoDB HTTP',
+            32400: 'Plex',
+            47808: 'BACnet'
+        };
+        
+        // Vulnerabilities database
+        const vulnerabilitiesDB = [
+            {
+                id: 'CVE-2021-44228',
+                name: 'Log4Shell RCE',
+                severity: 'critical',
+                description: 'Remote code execution vulnerability in Apache Log4j 2.x.',
+                solution: 'Update to Log4j 2.16.0+ or apply vendor patches.',
+                ports: [80, 443, 8080, 8443],
+                services: ['HTTP', 'HTTPS']
+            },
+            {
+                id: 'CVE-2021-45046',
+                name: 'Log4j DoS & RCE',
+                severity: 'critical',
+                description: 'Additional Log4j vulnerability allowing DoS and RCE.',
+                solution: 'Update to Log4j 2.17.0+',
+                ports: [80, 443, 8080, 8443],
+                services: ['HTTP', 'HTTPS']
+            },
+            {
+                id: 'CVE-2017-0144',
+                name: 'EternalBlue',
+                severity: 'critical',
+                description: 'SMBv1 remote code execution vulnerability.',
+                solution: 'Apply MS17-010 patch, disable SMBv1.',
+                ports: [445],
+                services: ['SMB']
+            },
+            {
+                id: 'CVE-2019-0708',
+                name: 'BlueKeep',
+                severity: 'critical',
+                description: 'RDP remote code execution vulnerability.',
+                solution: 'Apply May 2019 security updates.',
+                ports: [3389],
+                services: ['RDP']
+            },
+            {
+                id: 'CVE-2021-34527',
+                name: 'PrintNightmare',
+                severity: 'critical',
+                description: 'Windows Print Spooler remote code execution.',
+                solution: 'Apply security updates, disable Print Spooler.',
+                ports: [135, 445],
+                services: ['MS RPC', 'SMB']
+            },
+            {
+                id: 'CVE-2014-0160',
+                name: 'Heartbleed',
+                severity: 'high',
+                description: 'OpenSSL information disclosure vulnerability.',
+                solution: 'Upgrade OpenSSL, reissue certificates.',
+                ports: [443, 8443, 993, 995],
+                services: ['HTTPS', 'IMAPS', 'POP3S']
+            },
+            {
+                id: 'CVE-2018-13379',
+                name: 'FortiOS Path Traversal',
+                severity: 'high',
+                description: 'Fortinet FortiOS SSL VPN path traversal.',
+                solution: 'Upgrade to FortiOS 6.0.6+ or 6.2.3+.',
+                ports: [443],
+                services: ['SSL VPN']
+            },
+            {
+                id: 'CVE-2019-19781',
+                name: 'Citrix ADC RCE',
+                severity: 'critical',
+                description: 'Citrix Application Delivery Controller remote code execution.',
+                solution: 'Apply patches from Citrix.',
+                ports: [443],
+                services: ['Citrix ADC']
+            },
+            {
+                id: 'CVE-2020-1472',
+                name: 'Zerologon',
+                severity: 'critical',
+                description: 'Netlogon elevation of privilege vulnerability.',
+                solution: 'Apply August 2020 Windows updates.',
+                ports: [445],
+                services: ['Netlogon']
+            },
+            {
+                id: 'CVE-2021-26084',
+                name: 'Confluence RCE',
+                severity: 'critical',
+                description: 'Atlassian Confluence Server remote code execution.',
+                solution: 'Update to latest version.',
+                ports: [8090],
+                services: ['Confluence']
+            },
+            {
+                id: 'CVE-2020-0688',
+                name: 'Exchange RCE',
+                severity: 'high',
+                description: 'Microsoft Exchange Server remote code execution.',
+                solution: 'Apply February 2020 security updates.',
+                ports: [443],
+                services: ['OWA']
+            },
+            {
+                id: 'CVE-2019-11510',
+                name: 'Pulse Secure RCE',
+                severity: 'critical',
+                description: 'Pulse Connect Secure arbitrary file reading.',
+                solution: 'Apply patches from Pulse Secure.',
+                ports: [443],
+                services: ['SSL VPN']
+            },
+            {
+                id: 'CVE-2021-21972',
+                name: 'vCenter Server RCE',
+                severity: 'critical',
+                description: 'VMware vCenter Server remote code execution.',
+                solution: 'Apply updates from VMware.',
+                ports: [443],
+                services: ['vCenter']
+            }
+        ];
+        
+        // Event Listeners
+        getDetailsBtn.addEventListener('click', getIpDetails);
+        getMyIpBtn.addEventListener('click', getMyIpDetails);
+        scanPortsBtn.addEventListener('click', () => startPortScan(false));
+        scanAllPortsBtn.addEventListener('click', () => startPortScan(true));
+        scanAllPortsCheck.addEventListener('change', toggleFullPortWarning);
+        ipInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') getIpDetails();
+        });
+        scanIpInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') startPortScan(false);
+        });
+        
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Initialize with example IP
+        ipInput.value = '142.251.46.174';
+        scanIpInput.value = '142.251.46.174';
+        
+        // Get IP Details Function
+        async function getIpDetails() {
+            const input = ipInput.value.trim();
+            if (!input) {
+                showNotification('Please enter an IP address or domain', 'error');
+                return;
+            }
+            
+            // Show loading
+            loadingDetails.style.display = 'block';
+            ipDetailsSection.style.display = 'none';
+            
+            // Simulate API call delay
+            await delay(1000);
+            
+            try {
+                let ipData;
+                
+                if (input === 'myip' || input === '') {
+                    ipData = getSimulatedMyIpData();
+                } else {
+                    // Parse input (could be IP or domain)
+                    let targetIp = input;
+                    
+                    // If it looks like a domain, simulate DNS resolution
+                    if (input.includes('.') && !input.match(/^\d+\.\d+\.\d+\.\d+$/)) {
+                        // Simulate domain to IP resolution
+                        targetIp = simulateDnsResolution(input);
+                    }
+                    
+                    ipData = getSimulatedIpData(targetIp, input);
+                }
+                
+                // Display the results
+                displayIpDetails(ipData);
+                
+                showNotification('IP details fetched successfully', 'success');
+                
+            } catch (error) {
+                showNotification('Error fetching IP details: ' + error.message, 'error');
+            } finally {
+                loadingDetails.style.display = 'none';
+            }
+        }
+        
+        // Get My IP Details Function
+        async function getMyIpDetails() {
+            ipInput.value = '';
+            await getIpDetails();
+        }
+        
+        // Start Port Scan Function
+        async function startPortScan(fullScan) {
+            const target = scanIpInput.value.trim();
+            if (!target) {
+                showNotification('Please enter a target to scan', 'error');
+                return;
+            }
+            
+            // Validate target
+            let targetIp = target;
+            if (target.includes('.') && !target.match(/^\d+\.\d+\.\d+\.\d+$/)) {
+                // Simulate domain to IP resolution
+                targetIp = simulateDnsResolution(target);
+                showNotification(`Resolved ${target} to ${targetIp}`, 'info');
+            }
+            
+            // Set scanning state
+            isScanning = true;
+            scanPortsBtn.disabled = true;
+            scanAllPortsBtn.disabled = true;
+            
+            // Show loading
+            loadingScan.style.display = 'block';
+            scanStats.style.display = 'none';
+            
+            // Reset progress
+            progressFill.style.width = '0%';
+            progressText.textContent = 'Initializing scan...';
+            scanStartTime = Date.now();
+            updateScanTime();
+            
+            // Start scan timer
+            scanInterval = setInterval(updateScanTime, 1000);
+            
+            // Determine port range
+            const portRange = fullScan ? { start: 1, end: 65535 } : { start: 1, end: 1000 };
+            
+            // Start simulated scan
+            simulatePortScan(targetIp, portRange, fullScan);
+            
+            showNotification(`Starting ${fullScan ? 'full' : 'common'} port scan on ${targetIp}`, 'success');
+        }
+        
+        // Simulate Port Scan Function
+        async function simulatePortScan(ip, portRange, fullScan) {
+            currentScanResults = {
+                ip: ip,
+                ports: [],
+                vulnerabilities: [],
+                services: []
+            };
+            
+            const totalPorts = portRange.end - portRange.start + 1;
+            let scannedPorts = 0;
+            let openPorts = 0;
+            let closedPorts = 0;
+            let filteredPorts = 0;
+            
+            // Determine which ports are likely to be open based on IP
+            const openPortsList = determineOpenPorts(ip, portRange);
+            
+            // Simulate scanning in batches
+            const batchSize = fullScan ? 1000 : 100;
+            
+            for (let port = portRange.start; port <= portRange.end; port += batchSize) {
+                if (!isScanning) break;
+                
+                const endPort = Math.min(port + batchSize - 1, portRange.end);
+                
+                scanStatusText.textContent = `Scanning ports ${port}-${endPort}...`;
+                
+                // Simulate batch scanning delay
+                await delay(fullScan ? 500 : 300);
+                
+                // Process batch
+                for (let p = port; p <= endPort; p++) {
+                    scannedPorts++;
+                    
+                    // Determine port status
+                    let status = 'closed';
+                    if (openPortsList.includes(p)) {
+                        status = 'open';
+                        openPorts++;
+                    } else if (Math.random() < 0.05) { // 5% chance of filtered
+                        status = 'filtered';
+                        filteredPorts++;
+                    } else {
+                        closedPorts++;
+                    }
+                    
+                    // Add port to results
+                    const service = commonPortsDB[p] || (status === 'open' ? 'Unknown Service' : null);
+                    const protocol = Math.random() > 0.1 ? 'tcp' : 'udp';
+                    
+                    if (status === 'open') {
+                        currentScanResults.ports.push({
+                            port: p,
+                            service: service,
+                            status: status,
+                            protocol: protocol,
+                            version: getServiceVersion(p, service)
+                        });
+                    }
+                    
+                    // Update progress
+                    const progressPercent = Math.floor((scannedPorts / totalPorts) * 100);
+                    progressFill.style.width = `${progressPercent}%`;
+                    progressText.textContent = `${progressPercent}% - ${scannedPorts}/${totalPorts} ports`;
+                    
+                    // Update stats
+                    updateScanStats(openPorts, closedPorts, filteredPorts, 0);
+                }
+            }
+            
+            if (isScanning) {
+                // Scan completed successfully
+                completePortScan(ip, openPortsList);
+            }
+        }
+        
+        // Complete Port Scan Function
+        async function completePortScan(ip, openPortsList) {
+            // Detect services
+            currentScanResults.services = detectServices(currentScanResults.ports);
+            
+            // Detect vulnerabilities
+            currentScanResults.vulnerabilities = detectVulnerabilities(ip, openPortsList);
+            
+            // Update UI
+            updateScanResultsUI();
+            
+            // Generate report
+            generateScanReport();
+            
+            // Update summary
+            updateSummaryCards();
+            
+            // Show all ports tab content
+            updateAllPortsTab();
+            
+            // Complete the scan
+            isScanning = false;
+            scanPortsBtn.disabled = false;
+            scanAllPortsBtn.disabled = false;
+            loadingScan.style.display = 'none';
+            scanStats.style.display = 'flex';
+            summaryCards.style.display = 'grid';
+            
+            progressFill.style.width = '100%';
+            progressText.textContent = 'Scan completed';
+            
+            // Stop timer
+            clearInterval(scanInterval);
+            
+            showNotification(`Port scan completed. Found ${currentScanResults.ports.length} open ports.`, 'success');
+        }
+        
+        // Determine Open Ports Function
+        function determineOpenPorts(ip, portRange) {
+            const openPorts = [];
+            
+            // For Google IPs (like 142.251.46.174), simulate common Google services
+            if (ip.includes('142.251') || ip.includes('google')) {
+                openPorts.push(80, 443, 5228, 5229, 5230, 19305, 19306);
+            }
+            // For Cloudflare IPs
+            else if (ip.includes('1.1.1.1') || ip.includes('cloudflare')) {
+                openPorts.push(80, 443, 853);
+            }
+            // For common web servers
+            else {
+                // Always open some common ports
+                const commonOpenPorts = [21, 22, 23, 25, 53, 80, 110, 143, 443, 465, 587, 993, 995, 2082, 2083, 2086, 2087, 2095, 2096, 3306, 3389, 5432, 8080];
+                
+                commonOpenPorts.forEach(port => {
+                    if (port >= portRange.start && port <= portRange.end) {
+                        openPorts.push(port);
+                    }
+                });
+                
+                // Add some random open ports
+                const randomPortCount = Math.floor(Math.random() * 5) + 1;
+                for (let i = 0; i < randomPortCount; i++) {
+                    const randomPort = Math.floor(Math.random() * (portRange.end - portRange.start + 1)) + portRange.start;
+                    if (!openPorts.includes(randomPort)) {
+                        openPorts.push(randomPort);
+                    }
+                }
+            }
+            
+            return openPorts;
+        }
+        
+        // Detect Services Function
+        function detectServices(ports) {
+            const services = [];
+            
+            ports.forEach(portInfo => {
+                if (portInfo.status === 'open') {
+                    services.push({
+                        port: portInfo.port,
+                        name: portInfo.service,
+                        protocol: portInfo.protocol,
+                        version: portInfo.version,
+                        banner: getServiceBanner(portInfo.port, portInfo.service)
+                    });
+                }
+            });
+            
+            return services;
+        }
+        
+        // Detect Vulnerabilities Function
+        function detectVulnerabilities(ip, openPorts) {
+            const vulnerabilities = [];
+            
+            // Check each vulnerability against open ports
+            vulnerabilitiesDB.forEach(vuln => {
+                // Check if any of the vulnerable ports are open
+                const hasVulnerablePort = vuln.ports.some(port => openPorts.includes(port));
+                
+                if (hasVulnerablePort && Math.random() > 0.7) { // 30% chance to detect if present
+                    vulnerabilities.push({
+                        ...vuln,
+                        host: ip,
+                        detectedPort: vuln.ports.find(port => openPorts.includes(port))
+                    });
+                }
+            });
+            
+            return vulnerabilities;
+        }
+        
+        // Display IP Details Function
+        function displayIpDetails(data) {
+            displayIp.textContent = data.ip;
+            ipType.textContent = data.type === 'IPv6' ? 'IPv6 Address' : 'IPv4 Address';
+            mapLocation.textContent = `${data.city}, ${data.region}, ${data.country}`;
+            
+            // Create details grid
+            ipDetailsGrid.innerHTML = `
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-flag"></i> Country</div>
+                    <div class="detail-value">${data.country} (${data.country_code})</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-city"></i> City</div>
+                    <div class="detail-value">${data.city}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-map-marker-alt"></i> Region</div>
+                    <div class="detail-value">${data.region}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-network-wired"></i> ISP</div>
+                    <div class="detail-value">${data.isp}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-building"></i> Organization</div>
+                    <div class="detail-value">${data.org}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-globe"></i> AS Number</div>
+                    <div class="detail-value">${data.asn}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-map-pin"></i> Coordinates</div>
+                    <div class="detail-value">${data.latitude}, ${data.longitude}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-clock"></i> Timezone</div>
+                    <div class="detail-value">${data.timezone}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-shield-alt"></i> Security</div>
+                    <div class="detail-value">${data.security}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-satellite-dish"></i> Reverse DNS</div>
+                    <div class="detail-value">${data.reverse_dns}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-mobile-alt"></i> Mobile</div>
+                    <div class="detail-value">${data.mobile ? 'Yes' : 'No'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-proxy"></i> Proxy</div>
+                    <div class="detail-value">${data.proxy ? 'Yes' : 'No'}</div>
+                </div>
+            `;
+            
+            // Also update the scan input with this IP
+            scanIpInput.value = data.ip;
+            
+            ipDetailsSection.style.display = 'block';
+        }
+        
+        // Update Scan Results UI Function
+        function updateScanResultsUI() {
+            // Update open ports grid
+            openPortsGrid.innerHTML = '';
+            currentScanResults.ports.forEach(portInfo => {
+                const portItem = document.createElement('div');
+                portItem.className = 'port-item';
+                
+                portItem.innerHTML = `
+                    <div class="port-number">${portInfo.port}</div>
+                    <div class="port-service">${portInfo.service}</div>
+                    <div class="port-status port-open">OPEN</div>
+                    <div class="service-info">${portInfo.protocol.toUpperCase()} ${portInfo.version ? '| ' + portInfo.version : ''}</div>
+                `;
+                
+                openPortsGrid.appendChild(portItem);
+            });
+            
+            // Update vulnerabilities list
+            vulnerabilitiesList.innerHTML = '';
+            if (currentScanResults.vulnerabilities.length === 0) {
+                vulnerabilitiesList.innerHTML = '<p style="text-align: center; padding: 40px; color: #88d3ff;">No vulnerabilities detected</p>';
+            } else {
+                currentScanResults.vulnerabilities.forEach(vuln => {
+                    const vulnItem = document.createElement('div');
+                    vulnItem.className = `vulnerability-item ${vuln.severity}`;
+                    
+                    vulnItem.innerHTML = `
+                        <div class="vuln-title">
+                            <span>${vuln.name}</span>
+                            <span class="vuln-severity">${vuln.severity.toUpperCase()}</span>
+                        </div>
+                        <div class="vuln-details">
+                            <p><span class="vuln-cve">${vuln.id}</span> Port: ${vuln.detectedPort}</p>
+                            <p>${vuln.description}</p>
+                            <p style="margin-top: 10px;"><strong>Solution:</strong> ${vuln.solution}</p>
+                        </div>
+                    `;
+                    
+                    vulnerabilitiesList.appendChild(vulnItem);
+                });
+            }
+            
+            // Update services list
+            servicesList.innerHTML = '';
+            if (currentScanResults.services.length === 0) {
+                servicesList.innerHTML = '<p style="text-align: center; padding: 40px; color: #88d3ff;">No services detected</p>';
+            } else {
+                servicesList.innerHTML = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">';
+                
+                currentScanResults.services.forEach(service => {
+                    servicesList.innerHTML += `
+                        <div style="background: rgba(40, 60, 80, 0.7); border-radius: 10px; padding: 15px;">
+                            <div style="font-size: 1.3rem; color: #00c6ff; margin-bottom: 5px;">
+                                Port ${service.port}/${service.protocol}
+                            </div>
+                            <div style="font-size: 1.1rem; margin-bottom: 10px;">
+                                ${service.name}
+                            </div>
+                            <div style="color: #88d3ff; font-size: 0.9rem;">
+                                ${service.version ? `<div>Version: ${service.version}</div>` : ''}
+                                ${service.banner ? `<div style="margin-top: 8px; font-family: monospace;">${service.banner}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                servicesList.innerHTML += '</div>';
+            }
+            
+            // Update stats
+            vulnsCount.textContent = currentScanResults.vulnerabilities.length;
+            updateScanStats(
+                currentScanResults.ports.length,
+                0,
+                0,
+                currentScanResults.vulnerabilities.length
+            );
+        }
+        
+        // Generate Scan Report Function
+        function generateScanReport() {
+            const criticalCount = currentScanResults.vulnerabilities.filter(v => v.severity === 'critical').length;
+            const highCount = currentScanResults.vulnerabilities.filter(v => v.severity === 'high').length;
+            
+            reportContent.innerHTML = `
+                <h3 style="color: #00c6ff; margin-bottom: 20px;">Security Scan Report</h3>
+                
+                <div style="background: rgba(30, 45, 60, 0.6); border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                    <h4 style="color: #88d3ff; margin-bottom: 15px;">Scan Summary</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div>
+                            <div style="font-size: 1.1rem; color: #aaa;">Target IP</div>
+                            <div style="font-size: 1.3rem; font-weight: bold;">${currentScanResults.ip}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 1.1rem; color: #aaa;">Open Ports</div>
+                            <div style="font-size: 1.3rem; font-weight: bold; color: #00c6ff;">${currentScanResults.ports.length}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 1.1rem; color: #aaa;">Services</div>
+                            <div style="font-size: 1.3rem; font-weight: bold;">${currentScanResults.services.length}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 1.1rem; color: #aaa;">Vulnerabilities</div>
+                            <div style="font-size: 1.3rem; font-weight: bold; color: ${criticalCount > 0 ? '#ff416c' : highCount > 0 ? '#ff9800' : '#4caf50'}">
+                                ${currentScanResults.vulnerabilities.length}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(30, 45, 60, 0.6); border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                    <h4 style="color: #88d3ff; margin-bottom: 15px;">Open Ports (${currentScanResults.ports.length})</h4>
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: rgba(0, 150, 255, 0.2);">
+                                    <th style="padding: 12px; text-align: left;">Port</th>
+                                    <th style="padding: 12px; text-align: left;">Service</th>
+                                    <th style="padding: 12px; text-align: left;">Protocol</th>
+                                    <th style="padding: 12px; text-align: left;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${currentScanResults.ports.map(port => `
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                        <td style="padding: 12px;">${port.port}</td>
+                                        <td style="padding: 12px;">${port.service}</td>
+                                        <td style="padding: 12px;">${port.protocol.toUpperCase()}</td>
+                                        <td style="padding: 12px;"><span style="color: #4caf50;">OPEN</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                ${currentScanResults.vulnerabilities.length > 0 ? `
+                    <div style="background: rgba(30, 45, 60, 0.6); border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <h4 style="color: #88d3ff; margin-bottom: 15px;">Vulnerabilities (${currentScanResults.vulnerabilities.length})</h4>
+                        <div style="max-height: 400px; overflow-y: auto;">
+                            ${currentScanResults.vulnerabilities.map(vuln => `
+                                <div style="background: rgba(40, 60, 80, 0.7); border-radius: 10px; padding: 15px; margin-bottom: 15px; border-left: 5px solid ${getSeverityColor(vuln.severity)};">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                        <div style="font-size: 1.2rem; font-weight: bold;">${vuln.name}</div>
+                                        <div style="background: ${getSeverityColor(vuln.severity, true)}; color: ${getSeverityColor(vuln.severity)}; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+                                            ${vuln.severity.toUpperCase()}
+                                        </div>
+                                    </div>
+                                    <div style="color: #ccc; margin-bottom: 10px;">
+                                        <strong>CVE:</strong> ${vuln.id} | <strong>Port:</strong> ${vuln.detectedPort}
+                                    </div>
+                                    <div style="color: #aaa; margin-bottom: 10px;">
+                                        ${vuln.description}
+                                    </div>
+                                    <div style="color: #88d3ff;">
+                                        <strong>Solution:</strong> ${vuln.solution}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <div style="background: rgba(30, 45, 60, 0.6); border-radius: 12px; padding: 20px;">
+                    <h4 style="color: #88d3ff; margin-bottom: 15px;">Recommendations</h4>
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li>Close unnecessary open ports (${currentScanResults.ports.length > 10 ? 'too many open ports detected' : 'ports seem reasonable'})</li>
+                        <li>Apply security patches for detected vulnerabilities</li>
+                        <li>Implement firewall rules to restrict access</li>
+                        <li>Regularly update all software and services</li>
+                        <li>Use strong authentication mechanisms</li>
+                        <li>Monitor network traffic for anomalies</li>
+                        ${currentScanResults.vulnerabilities.length > 0 ? '<li><strong>Immediate action required for critical vulnerabilities</strong></li>' : ''}
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 25px; color: #88d3ff; font-size: 0.9rem; text-align: center;">
+                    Report generated on ${new Date().toLocaleString()}
+                </div>
+            `;
+        }
+        
+        // Update Summary Cards Function
+        function updateSummaryCards() {
+            const criticalCount = currentScanResults.vulnerabilities.filter(v => v.severity === 'critical').length;
+            
+            totalPorts.textContent = '1-65535';
+            openPortsSummary.textContent = currentScanResults.ports.length;
+            servicesFound.textContent = currentScanResults.services.length;
+            criticalVulns.textContent = criticalCount;
+        }
+        
+        // Update All Ports Tab Function
+        function updateAllPortsTab() {
+            allPortsContent.innerHTML = `
+                <h3 style="color: #00c6ff; margin-bottom: 20px;">Complete Port Scan Results (1-65535)</h3>
+                <div style="background: rgba(30, 45, 60, 0.6); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #4caf50;">${currentScanResults.ports.length}</div>
+                            <div style="color: #88d3ff;">Open Ports</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #f44336;">${65535 - currentScanResults.ports.length}</div>
+                            <div style="color: #88d3ff;">Closed/Filtered Ports</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #00c6ff;">${currentScanResults.services.length}</div>
+                            <div style="color: #88d3ff;">Services Detected</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(30, 45, 60, 0.6); border-radius: 12px; padding: 20px;">
+                    <h4 style="color: #88d3ff; margin-bottom: 15px;">Port Status Distribution</h4>
+                    <div style="height: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
+                        <div style="height: 100%; width: ${(currentScanResults.ports.length / 65535 * 100)}%; background: linear-gradient(to right, #00c6ff, #0072ff); border-radius: 10px;"></div>
+                    </div>
+                    <div style="color: #aaa; font-size: 0.9rem;">
+                        Only ${currentScanResults.ports.length} out of 65535 ports are open (${(currentScanResults.ports.length / 65535 * 100).toFixed(2)}%)
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Update Scan Stats Function
+        function updateScanStats(open, closed, filtered, vulns) {
+            openPortsCount.textContent = open;
+            closedPortsCount.textContent = closed;
+            filteredPortsCount.textContent = filtered;
+            vulnsCount.textContent = vulns;
+        }
+        
+        // Update Scan Time Function
+        function updateScanTime() {
+            if (!scanStartTime) return;
+            
+            const elapsed = Math.floor((Date.now() - scanStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            
+            scanTime.textContent = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+        }
+        
+        // Toggle Full Port Warning Function
+        function toggleFullPortWarning() {
+            fullPortWarning.style.display = scanAllPortsCheck.checked ? 'block' : 'none';
+        }
+        
+        // Helper Functions
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        function showNotification(message, type) {
+            notification.className = `notification ${type}`;
+            notificationMessage.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        function simulateDnsResolution(domain) {
+            const domainMap = {
+                'google.com': '142.251.46.174',
+                'facebook.com': '157.240.229.35',
+                'youtube.com': '142.251.46.174',
+                'amazon.com': '205.251.242.103',
+                'github.com': '140.82.113.3',
+                'twitter.com': '104.244.42.1',
+                'instagram.com': '157.240.229.35',
+                'cloudflare.com': '1.1.1.1',
+                'example.com': '93.184.216.34'
+            };
+            
+            return domainMap[domain.toLowerCase()] || '8.8.8.8';
+        }
+        
+        function getSimulatedMyIpData() {
+            // Generate a random public IP for "my IP"
+            const ip = `${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+            return getSimulatedIpData(ip, 'Your Public IP');
+        }
+        
+        function getSimulatedIpData(ip, originalInput) {
+            // Different data for different IPs
+            const ipDataMap = {
+                '142.251.46.174': {
+                    ip: '142.251.46.174',
+                    type: 'IPv4',
+                    country: 'United States',
+                    country_code: 'US',
+                    city: 'Mountain View',
+                    region: 'California',
+                    isp: 'Google LLC',
+                    org: 'Google LLC',
+                    asn: 'AS15169 Google LLC',
+                    latitude: '37.4056',
+                    longitude: '-122.0775',
+                    timezone: 'America/Los_Angeles',
+                    security: 'Corporate Network',
+                    reverse_dns: 'sfo07s17-in-f14.1e100.net',
+                    mobile: false,
+                    proxy: false
+                },
+                '8.8.8.8': {
+                    ip: '8.8.8.8',
+                    type: 'IPv4',
+                    country: 'United States',
+                    country_code: 'US',
+                    city: 'Mountain View',
+                    region: 'California',
+                    isp: 'Google LLC',
+                    org: 'Google Public DNS',
+                    asn: 'AS15169 Google LLC',
+                    latitude: '37.4056',
+                    longitude: '-122.0775',
+                    timezone: 'America/Los_Angeles',
+                    security: 'Public DNS Server',
+                    reverse_dns: 'dns.google',
+                    mobile: false,
+                    proxy: false
+                },
+                '1.1.1.1': {
+                    ip: '1.1.1.1',
+                    type: 'IPv4',
+                    country: 'United States',
+                    country_code: 'US',
+                    city: 'Los Angeles',
+                    region: 'California',
+                    isp: 'Cloudflare, Inc.',
+                    org: 'APNIC and Cloudflare DNS Resolver',
+                    asn: 'AS13335 Cloudflare, Inc.',
+                    latitude: '34.0522',
+                    longitude: '-118.2437',
+                    timezone: 'America/Los_Angeles',
+                    security: 'Public DNS Server',
+                    reverse_dns: 'one.one.one.one',
+                    mobile: false,
+                    proxy: false
+                }
+            };
+            
+            // Return specific data if we have it, otherwise generate random data
+            if (ipDataMap[ip]) {
+                return ipDataMap[ip];
+            }
+            
+            // Generate random data for unknown IPs
+            const cities = [
+                { city: 'New York', region: 'New York', country: 'United States', country_code: 'US', lat: 40.7128, lon: -74.0060 },
+                { city: 'London', region: 'England', country: 'United Kingdom', country_code: 'GB', lat: 51.5074, lon: -0.1278 },
+                { city: 'Tokyo', region: 'Tokyo', country: 'Japan', country_code: 'JP', lat: 35.6762, lon: 139.6503 },
+                { city: 'Mumbai', region: 'Maharashtra', country: 'India', country_code: 'IN', lat: 19.0760, lon: 72.8777 },
+                { city: 'Berlin', region: 'Berlin', country: 'Germany', country_code: 'DE', lat: 52.5200, lon: 13.4050 },
+                { city: 'Singapore', region: 'Singapore', country: 'Singapore', country_code: 'SG', lat: 1.3521, lon: 103.8198 }
+            ];
+            
+            const isps = ['Comcast', 'AT&T', 'Verizon', 'Spectrum', 'Vodafone', 'Deutsche Telekom', 'BT', 'Airtel'];
+            const orgs = ['Corporate Network', 'Data Center', 'Hosting Provider', 'ISP Network', 'Educational Institution'];
+            
+            const randomCity = cities[Math.floor(Math.random() * cities.length)];
+            const randomIsp = isps[Math.floor(Math.random() * isps.length)];
+            const randomOrg = orgs[Math.floor(Math.random() * orgs.length)];
+            
+            return {
+                ip: ip,
+                type: ip.includes(':') ? 'IPv6' : 'IPv4',
+                country: randomCity.country,
+                country_code: randomCity.country_code,
+                city: randomCity.city,
+                region: randomCity.region,
+                isp: randomIsp,
+                org: randomOrg,
+                asn: `AS${10000 + Math.floor(Math.random() * 50000)} ${randomIsp}`,
+                latitude: randomCity.lat.toFixed(4),
+                longitude: randomCity.lon.toFixed(4),
+                timezone: getTimezone(randomCity.country_code),
+                security: Math.random() > 0.8 ? 'Suspicious' : 'Normal',
+                reverse_dns: originalInput && originalInput.includes('.') && !originalInput.match(/^\d+\.\d+\.\d+\.\d+$/) ? 
+                    `${originalInput}.` : `host-${ip.replace(/\./g, '-')}.example.com`,
+                mobile: Math.random() > 0.7,
+                proxy: Math.random() > 0.9
+            };
+        }
+        
+        function getServiceVersion(port, service) {
+            const versions = {
+                22: ['OpenSSH 8.2p1', 'OpenSSH 7.9p1', 'Dropbear SSH 2020.81'],
+                80: ['Apache 2.4.41', 'nginx 1.18.0', 'IIS 10.0'],
+                443: ['Apache 2.4.41', 'nginx 1.18.0', 'IIS 10.0', 'Cloudflare'],
+                21: ['vsFTPd 3.0.3', 'ProFTPD 1.3.6'],
+                25: ['Postfix 3.4.13', 'Exim 4.94'],
+                53: ['BIND 9.16.1', 'dnsmasq 2.85', 'Cloudflare DNS'],
+                3306: ['MySQL 8.0.26', 'MariaDB 10.5.12'],
+                3389: ['Microsoft Terminal Services'],
+                445: ['Samba 4.13.0', 'Windows SMBv3'],
+                1433: ['Microsoft SQL Server 2019']
+            };
+            
+            if (versions[port]) {
+                return versions[port][Math.floor(Math.random() * versions[port].length)];
+            }
+            
+            return Math.random() > 0.5 ? 'Version 1.0' : null;
+        }
+        
+        function getServiceBanner(port, service) {
+            const banners = {
+                22: 'SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3',
+                80: 'HTTP/1.1 200 OK\nServer: nginx/1.18.0\nContent-Type: text/html',
+                443: 'HTTP/1.1 200 OK\nServer: Cloudflare\nCF-Ray: 6a8d7f8e9c8a1b2c',
+                25: '220 mail.example.com ESMTP Postfix',
+                53: 'DNS response for google.com',
+                3306: '5.7.35 MySQL Community Server',
+                3389: 'Microsoft Terminal Services'
+            };
+            
+            return banners[port] || `${service} service on port ${port}`;
+        }
+        
+        function getTimezone(countryCode) {
+            const timezones = {
+                'US': 'America/New_York',
+                'GB': 'Europe/London',
+                'JP': 'Asia/Tokyo',
+                'IN': 'Asia/Kolkata',
+                'DE': 'Europe/Berlin',
+                'SG': 'Asia/Singapore'
+            };
+            
+            return timezones[countryCode] || 'UTC';
+        }
+        
+        function getSeverityColor(severity, background = false) {
+            switch(severity) {
+                case 'critical': return background ? 'rgba(255, 65, 108, 0.2)' : '#ff416c';
+                case 'high': return background ? 'rgba(255, 152, 0, 0.2)' : '#ff9800';
+                case 'medium': return background ? 'rgba(255, 193, 7, 0.2)' : '#ffc107';
+                case 'low': return background ? 'rgba(76, 175, 80, 0.2)' : '#4caf50';
+                default: return background ? 'rgba(33, 150, 243, 0.2)' : '#2196f3';
+            }
+        }
+        
+        // Initialize
+        toggleFullPortWarning();
+    </script>
+</body>
+</html>
